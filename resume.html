@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahak Bhanarkar | Resume</title>
+
+  <style>
+    :root {
+      --nav-bg: #2f3e46;
+      --nav-text: #fff;
+      --header-bg: #52796f;
+      --section-bg: #f8f9fa;
+      --accent: #84a98c;
+      --text: #333;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--nav-bg);
+      padding: 10px 0;
+      text-align: center;
+      z-index: 100;
+    }
+
+    nav a {
+      color: var(--nav-text);
+      margin: 0 15px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* HEADER */
+    header {
+      background: var(--header-bg);
+      color: white;
+      padding: 60px 20px;
+    }
+
+    .header-content {
+      max-width: 900px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .profile-pic {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #fff;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.4rem;
+      transition: color 0.3s ease;
+      cursor: default;
+    }
+
+    header h1:hover {
+      color: var(--accent);
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 50px 20px;
+      background: var(--section-bg);
+    }
+
+    section:nth-child(even) {
+      background: #ffffff;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: var(--header-bg);
+    }
+
+    /* SKILLS */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      background: var(--accent);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .skill:hover {
+      transform: scale(1.05);
+      background: #095832;
+    }
+
+    /* CONTACT */
+    .contact-info p {
+      margin: 8px 0;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #666;
+      background: #ebebeb;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .header-content {
+        text-align: center;
+      }
+    }
+    /* SECTION CARD */
+.section-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  transition: all 0.4s ease;
+}
+
+/* POP-UP EFFECT WHEN ACTIVE */
+.section-card.active {
+  transform: translateY(-18px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+  border-left: 6px solid var(--accent);
+  animation: popFocus 0.4s ease;
+}
+
+/* ANIMATION */
+@keyframes popFocus {
+  0% {
+    transform: translateY(0) scale(1);
+    box-shadow: none;
+  }
+  100% {
+    transform: translateY(-18px) scale(1.02);
+  }
+}
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.55);
+  display: none;
+  z-index: 999;
+}
+
+/* POPUP CARD */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  background: white;
+  padding: 30px;
+  width: 350px;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+/* ACTIVE POPUP */
+.popup.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* CLOSE BUTTON */
+.close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+}
+.linkedin-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: #0a66c2;
+  color: white;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: transform 0.2s;
+}
+
+.linkedin-link:hover {
+  transform: scale(1.05);
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- HEADER -->
+  <header id="home">
+    <div class="header-content">
+      <img src="profile.jpeg" alt="Mahak Bhanarkar" class="profile-pic">
+
+      <div>
+        <h1>Mahak Bhanarkar</h1>
+        <p>BBA Graduate | Marketing & Management </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+  <div class="container">
+    <div class="section-card">
+      <h2>About Me</h2>
+      <p>
+        BBA graduate specialized in marketing and management with profound interest in journaling. Gained
+hands-on experience in market research, client co-ordination, logistics and operation through
+successful internship at a fast-paced event management company. Driven to contribute proactively to
+dynamic business environment while enhancing professional and personal skills. 
+      </p>
+    </div>
+  </div>
+</section>
+
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <div class="section-card">
+      <h2>Education</h2>
+      <p><strong>Bachelor of Business Administration</strong> (2022–2025)<br>
+        Dr. Ambedkar Institute of Management Studies and Research, Nagpur</p>
+      <p><strong>Higher Secondary Certificate (Science)</strong> (2020–2022)<br>
+        Mahavir Marwadi School & Junior College</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <h2>Professional Experience</h2>
+      <p><strong>Logistics & Operations Intern</strong> – The Shaadi Makers, Nagpur<br>
+        Feb–Mar 2024</p>
+      <p><strong>Salesforce Intern</strong> – Sapalogy Pvt. Ltd., Nagpur<br>
+        Feb–Mar 2025</p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill">Client Communication</div>
+        <div class="skill">Operations Coordination</div>
+        <div class="skill">Time Management</div>
+        <div class="skill">Organizational Skills</div>
+        <div class="skill">Team Management</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <div class="contact-info">
+        <p><strong>Email:</strong> mahakbhanarkar@gmail.com</p>
+        <p><strong>Phone:</strong> +91 8767312768</p>
+        <p><strong>Location:</strong> Gondia, Maharashtra</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Mahak Bhanarkar
+  </footer>
+  <!-- POPUP OVERLAY -->
+<div id="overlay" class="overlay" onclick="closePopup()"></div>
+
+<!-- ABOUT POPUP -->
+<div id="aboutPopup" class="popup">
+  <span class="close" onclick="closePopup()">×</span>
+  <h2>About Me</h2>
+  <p>
+    BBA graduate specialized in marketing and management with hands-on experience
+    in logistics, operations, and client coordination. Passionate about learning
+    and professional growth.
+  </p>
+</div>
+
+<!-- EDUCATION POPUP -->
+<div id="educationPopup" class="popup">
+  <span class="close" onclick="closePopup()">×</span>
+  <h2>Education</h2>
+  <p><strong>BBA (2022–2025)</strong><br>Dr. Ambedkar Institute, Nagpur</p>
+  <p><strong>HSC Science (2020–2022)</strong><br>Mahavir Marwadi School</p>
+</div>
+
+<!-- EXPERIENCE POPUP -->
+<div id="experiencePopup" class="popup">
+  <span class="close" onclick="closePopup()">×</span>
+  <h2>Experience</h2>
+  <p><strong>The Shaadi Makers</strong> – Logistics Intern</p>
+  <p><strong>Sapalogy Pvt. Ltd.</strong> – Salesforce Intern</p>
+</div>
+
+<!-- SKILLS POPUP -->
+<div id="skillsPopup" class="popup">
+  <span class="close" onclick="closePopup()">×</span>
+  <h2>Skills</h2>
+  <ul>
+    <li>Client Communication</li>
+    <li>Operations Coordination</li>
+    <li>Time Management</li>
+    <li>CRM Basics</li>
+  </ul>
+</div>
+
+<!-- CONTACT POPUP -->
+<div id="contactPopup" class="popup">
+  <span class="close" onclick="closePopup()">×</span>
+  <h2>Contact</h2>
+  <p>Email: mahakbhanarkar@gmail.com</p>
+  <p>Phone: 8767312768</p>
+  <p>Location: Gondia, Maharashtra</p>
+</div>
+<script>
+  function openPopup(id) {
+    document.getElementById("overlay").style.display = "block";
+    document.getElementById(id).classList.add("active");
+  }
+
+  function closePopup() {
+    document.getElementById("overlay").style.display = "none";
+    document.querySelectorAll(".popup").forEach(popup => {
+      popup.classList.remove("active");
+    });
+  }
+</script>
+<!-- CONTACT POPUP -->
+<div id="contactPopup" class="popup">
+  <span class="close" onclick="closePopup()">×</span>
+  <h2>Contact</h2>
+
+  <p><i class="fa fa-envelope"></i> mahakbhanarkar@gmail.com</p>
+  <p><i class="fa fa-phone"></i> 8767312768</p>
+  <p><i class="fa fa-location-dot"></i> Gondia, Maharashtra</p>
+
+  <p style="margin-top:15px;">
+    <a href="https://www.linkedin.com/in/YOUR-LINKEDIN"
+       target="_blank"
+       class="linkedin-link">
+       <i class="fab fa-linkedin"></i> LinkedIn Profile
+    </a>
+  </p>
+</div>
+
+
+</body>
+</html>
